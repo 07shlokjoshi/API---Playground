@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground</title>
+    
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- App Icons (optional) if needed -->
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <header class="header">
+        <h1>Public API <span>Playground</span></h1>
+        <p>Explore different public APIs in one beautiful interface.</p>
+    </header>
+
+    <main class="grid-container">
+        <!-- 1. Dog Finder -->
+        <article class="card" id="dog-card">
+            <div class="card-header">
+                <h2>🐶 Dog Finder</h2>
+                <span class="badge">GET</span>
+            </div>
+            <div class="card-content">
+                <div class="image-container hidden" id="dog-image-container">
+                    <img id="dog-image" src="" alt="Random Dog">
+                </div>
+                <div class="info-group hidden" id="dog-info">
+                    <p class="label">Breed:</p>
+                    <p class="value" id="dog-breed">-</p>
+                </div>
+                <div class="state-message" id="dog-state">Click the button to fetch a dog.</div>
+                <div class="loader hidden" id="dog-loader"></div>
+            </div>
+            <div class="card-footer">
+                <button class="btn primary" id="btn-get-dog">Get Dog</button>
+                <button class="btn secondary hidden" id="btn-copy-dog">Copy URL</button>
+            </div>
+        </article>
+
+        <!-- 2. Joke Generator -->
+        <article class="card" id="joke-card">
+            <div class="card-header">
+                <h2>😂 Joke Generator</h2>
+                <span class="badge">GET</span>
+            </div>
+            <div class="card-content">
+                <div class="joke-container hidden" id="joke-content">
+                    <p class="joke-setup" id="joke-setup"></p>
+                    <p class="joke-punchline" id="joke-punchline"></p>
+                </div>
+                <div class="state-message" id="joke-state">Need a laugh?</div>
+                <div class="loader hidden" id="joke-loader"></div>
+            </div>
+            <div class="card-footer">
+                <button class="btn primary" id="btn-get-joke">Get Joke</button>
+                <button class="btn secondary hidden" id="btn-next-joke">Next Joke</button>
+            </div>
+        </article>
+
+        <!-- 3. Random User Profile -->
+        <article class="card" id="user-card">
+            <div class="card-header">
+                <h2>👤 Random User</h2>
+                <span class="badge">GET</span>
+            </div>
+            <div class="card-content">
+                <div class="user-profile hidden" id="user-profile">
+                    <img class="avatar" id="user-avatar" src="" alt="User Avatar">
+                    <h3 class="user-name" id="user-name"></h3>
+                    <div class="user-details">
+                        <div class="detail-item">
+                            <span class="icon">📧</span>
+                            <span id="user-email"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">🌍</span>
+                            <span id="user-country"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">🎂</span>
+                            <span id="user-age"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="state-message" id="user-state">Discover a random persona.</div>
+                <div class="loader hidden" id="user-loader"></div>
+            </div>
+            <div class="card-footer">
+                <button class="btn primary" id="btn-get-user">Get User</button>
+            </div>
+        </article>
+
+        <!-- 4. JSON Placeholder (Posts) -->
+        <article class="card" id="post-card">
+            <div class="card-header">
+                <h2>📝 Random Post</h2>
+                <span class="badge">GET</span>
+            </div>
+            <div class="card-content">
+                <div class="post-content hidden" id="post-content">
+                    <h3 class="post-title" id="post-title"></h3>
+                    <p class="post-body" id="post-body"></p>
+                </div>
+                <div class="state-message" id="post-state">Fetch placeholder content!</div>
+                <div class="loader hidden" id="post-loader"></div>
+            </div>
+            <div class="card-footer">
+                <button class="btn primary" id="btn-get-post">Get Post</button>
+            </div>
+        </article>
+    </main>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
